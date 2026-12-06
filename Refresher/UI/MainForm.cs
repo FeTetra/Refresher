@@ -44,12 +44,12 @@ public class MainForm : RefresherForm
             new Label { Text = "LittleBigPlanet:" },
             new Button((_, _) => this.ShowChild<LbpPS3PatchForm>()) { Text = "Patch Unpatched LBP1/2/3 on PS3" },
             new Button((_, _) => this.ShowChild<LbpPS3ReconfigureForm>()) { Text = "Reconfigure Patched LBPs on PS3" },
-            new Button((_, _) => this.ShowChild<LbpRPCS3PatchForm>()) { Text = "Patch Unpatched LBP1/2/3 on RPCS3" },
-            new Button((_, _) => this.ShowChild<LbpRPCS3ReconfigureForm>()) { Text = "Reconfigure Patched LBPs on RPCS3" },
 
             new Label(), // line break
 
             new Label { Text = "Legacy options:" },
+            new Button((_, _) => this.ShowChild<LegacyRPCS3PrxPatchForm>()) { Text = "Patch Unpatched LBP1/2/3 on RPCS3 with PRX" },
+            new Button((_, _) => this.ShowChild<LegacyRPCS3PrxReconfigureForm>()) { Text = "Reconfigure Patched LBPs on RPCS3 with PRX" },
             new Button((_, _) => this.ShowChild<LegacyPS3PatchForm>()) { Text = "Patch non-LBP PS3 game" },
             new Button((_, _) => this.ShowChild<LegacyRPCS3PatchForm>()) { Text = "Patch non-LBP RPCS3 game" },
             new Button((_, _) => this.ShowChild<LegacyElfPatchForm>()) { Text = ".elf->.elf Patch" },

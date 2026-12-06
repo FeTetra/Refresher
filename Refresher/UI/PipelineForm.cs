@@ -37,6 +37,7 @@ public abstract class PipelineForm : RefresherForm, IAccessesPlatform
     // We need references to these so we can easily access their values when filling them into the pipeline,
     // or incase we need to change the value (e.g. AutoDiscover)
     protected ServerUrlInput? ServerUrlInput { get; set; }
+    protected EnableJoinKeyInput? EnableJoinKeyInput { get; set; }
     protected JoinKeyInput? JoinKeyInput { get; set; }
 
     protected AutoApplyInformation? AutoApply { get; set; }
@@ -72,7 +73,10 @@ public abstract class PipelineForm : RefresherForm, IAccessesPlatform
 
         if (this.ServerUrlInput != null)
             this.ServerUrlInput.Input.Text = userInputs.EnteredServerUrl;
-        
+
+        if (this.EnableJoinKeyInput != null)
+            this.EnableJoinKeyInput.Input.Checked = userInputs.EnableJoinKey;
+
         if (this.JoinKeyInput != null)
             this.JoinKeyInput.Input.Text = userInputs.EnteredJoinKey;
         
@@ -203,6 +207,16 @@ public abstract class PipelineForm : RefresherForm, IAccessesPlatform
             this.PatchButton.Enabled = !isAnyPipelineRunning || this.Controller.MainPipeline.IsRunning;
             this.PatchButton.Text = this.Controller.MainPipeline.GetStateText();
         }
+
+        if (this.JoinKeyInput != null && 
+            this.EnableJoinKeyInput != null &&
+            this.JoinKeyInput.LabelRow.SideButton != null)
+        {
+            bool enabled = EnableJoinKeyInput.Input.Checked == true;
+            this.JoinKeyInput.LabelRow.Label.Visible = enabled;
+            this.JoinKeyInput.LabelRow.SideButton.Visible = enabled;
+            this.JoinKeyInput.Input.Visible = enabled;
+        }
     }
 
     protected bool _shouldTriggerOnConnect = false;
@@ -218,6 +232,7 @@ public abstract class PipelineForm : RefresherForm, IAccessesPlatform
         // just because the user has used another form. The steps of the current controller shouldn't care anyway.
         UserEnteredInputs inputs = this.Controller.Context.UserInputs;
         inputs.EnteredServerUrl = this.ServerUrlInput?.Input.Text ?? inputs.EnteredServerUrl;
+        inputs.EnableJoinKey = this.EnableJoinKeyInput?.Input.Checked == true;
         inputs.EnteredJoinKey = this.JoinKeyInput?.Input.Text ?? inputs.EnteredJoinKey;
         inputs.TitleID = this.GamesDropDown?.Dropdown.SelectedKey ?? inputs.TitleID;
         inputs.Rpcs3DevHdd0Path = this.Rpcs3ConnectionInput?.DevHdd0Picker.FilePath ?? inputs.Rpcs3DevHdd0Path;

@@ -22,6 +22,7 @@ public class LbpRPCS3ReconfigureForm : PipelineForm
         this.Content = new StackLayout([
             new((this.Rpcs3ConnectionInput = new Rpcs3ConnectionInput(this.OnConnect)).Row),
             new((this.ServerUrlInput = new ServerUrlInput(this.OnAutoDiscoverClick)).Row),
+            new((this.EnableJoinKeyInput = new EnableJoinKeyInput()).Row),
             new((this.JoinKeyInput = new JoinKeyInput(this.OnCopyJoinKeyClick)).Row),
 
             (this.LogDisplay = new PatchLogDisplay()).StackItem,

@@ -23,6 +23,7 @@ public class LbpRPCS3PatchForm : PipelineForm
             new((this.Rpcs3ConnectionInput = new Rpcs3ConnectionInput(this.OnConnect)).Row),
             new((this.GamesDropDown = new GameListDropdown()).Row),
             new((this.ServerUrlInput = new ServerUrlInput(this.OnAutoDiscoverClick)).Row),
+            new((this.EnableJoinKeyInput = new EnableJoinKeyInput()).Row),
             new((this.JoinKeyInput = new JoinKeyInput(this.OnCopyJoinKeyClick)).Row),
 
             (this.LogDisplay = new PatchLogDisplay()).StackItem,

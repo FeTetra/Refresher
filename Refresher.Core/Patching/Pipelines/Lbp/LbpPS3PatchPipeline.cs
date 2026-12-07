@@ -17,6 +17,7 @@ public class LbpPS3PatchPipeline : Pipeline
         typeof(ReadEbootContentIdStep),
         typeof(DownloadGameLicenseStep),
         typeof(GetConsoleIdpsStep),
+        typeof(UpdatePatchworkModuleStep),
         
         // Decryption and patch stage
         typeof(PrepareSceToolStep),

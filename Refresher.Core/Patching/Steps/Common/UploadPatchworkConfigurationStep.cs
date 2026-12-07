@@ -38,7 +38,7 @@ public class UploadPatchworkConfigurationStep : Step
 
     private readonly PatchworkConfig _config = new();
     
-    public override Task ExecuteAsync(CancellationToken ct = default)
+    public override Task ExecuteAsync(CancellationToken cancellationToken = default)
     {
         string? url = this.UserInputs.EnteredServerUrl;
         if (string.IsNullOrWhiteSpace(url))

@@ -18,7 +18,7 @@ public class UploadPatchworkSprxStep : Step
         {
             const string pluginsFolder = "plugins/";
             const string sprxName = "patchwork.sprx";
-            const string sprxNameEmulator = "patchwork-rpcs3.sprx";
+            const string sprxNameEmulator = "patchwork-fake-signed.sprx";
             const string sprxPath = pluginsFolder + sprxName;
 
             this.Pipeline.Accessor!.CreateDirectoryIfNotExists(pluginsFolder);
@@ -32,28 +32,11 @@ public class UploadPatchworkSprxStep : Step
                 ? sprxNameEmulator
                 : sprxName;
 
-            const string question = "Found custom patchwork.sprx next to exe file, upload that instead?";
-
-            if (File.Exists(localSprxName) && this.Platform.Ask(question) == QuestionResult.Yes)
+            /* TODO: Since this code replaces the bit to choose between the embedded prx and a local 
+                file, we might want a pipeline that can patch any title with any selected prx module */
+            if (File.Exists(localSprxName))
             {
                 this.Pipeline.Accessor.UploadFile(localSprxName, sprxPath);
-            }
-            else
-            {
-                using Stream writeStream = this.Pipeline.Accessor.OpenWrite(sprxPath);
-                using Stream? readStream = Assembly.GetExecutingAssembly().GetManifestResourceStream(localSprxName);
-
-                if (readStream == null)
-                {
-                    this.Fail($"The sprx file for {this.Pipeline.Accessor.GetType().Name} is missing from this build! " +
-                                    $"Please tell a developer on Discord/GitHub! \n\nPatch was cancelled.");
-                    
-                    return;
-                    
-                }
-
-                readStream.CopyTo(writeStream);
-                writeStream.Flush();
             }
         });
 

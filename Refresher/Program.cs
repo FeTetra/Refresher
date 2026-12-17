@@ -139,8 +139,6 @@ public class Program
                 {
                     case "ps3":
                         return new LbpPS3ReconfigureForm(info);
-                    case "rpcs3":
-                        return new LegacyRPCS3PrxReconfigureForm(info); // TODO: Update
                 }
                 break;
             case "patch":
@@ -152,7 +150,7 @@ public class Program
                     case "ps3":
                         return new LbpPS3PatchForm(info);
                     case "rpcs3":
-                        return new LegacyRPCS3PrxPatchForm(info); // TODO: Update
+                        return new LbpRPCS3PatchForm(info); // TODO: Update
                 }
                 break;
             default:

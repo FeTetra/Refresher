@@ -20,7 +20,7 @@ public class LegacyRPCS3PatchForm : PipelineForm
     {
         // Init and add the GUI components
         this.Content = new StackLayout([
-            new((this.Rpcs3ConnectionInput = new Rpcs3ConnectionInput(this.OnConnect)).Row),
+            new((this.LegacyRpcs3ConnectionInput = new LegacyRpcs3ConnectionInput(this.OnConnect)).Row),
             new((this.GamesDropDown = new GameListDropdown()).Row),
             new((this.ServerUrlInput = new ServerUrlInput(this.OnAutoDiscoverClick)).Row),
 

@@ -20,7 +20,9 @@ public class RevertGameEbootFromBackupStep : Step
             string eboot = Path.Combine(usrDir, "EBOOT.BIN");
             string backup = Path.Combine(usrDir, "EBOOT.BIN.ORIG");
 
-            if (!this.Pipeline.Accessor!.FileExists(backup))
+            // This could (under rare conditions) make RPCS3 legacy patching weird but who cares this sucks
+            if (this.Pipeline.Context.TargetPlatform != Controllers.TargetPlatform.RPCS3 
+                && !this.Pipeline.Accessor!.FileExists(backup))
             {
                 this.Fail("The original backup couldn't be found. Is your game unpatched? \n\nPatch was cancelled.");
                 return;

@@ -19,6 +19,12 @@
     
     <ItemGroup>
       <ProjectReference Include="..\External\SPRXPatcher\SPRXPatcher\SPRXPatcher.csproj" />
+      <ProjectReference Include="..\External\patch-generator\PatchGenerator\PatchGenerator.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <EmbeddedResource Include="Resources\ps3\**\*" />
+        <EmbeddedResource Include="Resources\rpcs3\**\*" />
     </ItemGroup>
 
 </Project>

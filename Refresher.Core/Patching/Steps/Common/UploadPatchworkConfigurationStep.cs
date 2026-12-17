@@ -50,12 +50,14 @@ public class UploadPatchworkConfigurationStep : Step
             : null;
         _config.Patchwork.EnableJoinKey = this.UserInputs.EnableJoinKey;
         _config.Patchwork.JoinKey = this.UserInputs.EnteredJoinKey;
-        
+
         // TODO: Set update options from user input
+
+        this.Progress = 0.5f;
 
         UploadPatchworkConfig();
         
-        this.Progress = 1f;
+        this.Progress = 1.0f;
 
         return Task.CompletedTask;
     }

@@ -22,6 +22,7 @@ public abstract class PipelineForm : RefresherForm, IAccessesPlatform
 
     protected Ps3ConnectionInput? Ps3ConnectionInput { get; set; }
     protected Rpcs3ConnectionInput? Rpcs3ConnectionInput { get; set; }
+    protected LegacyRpcs3ConnectionInput? LegacyRpcs3ConnectionInput { get; set; }
     protected Button? ConnectButton => this.Ps3ConnectionInput?.LabelRow.SideButton
         ?? this.Rpcs3ConnectionInput?.LabelRow.SideButton;
 
@@ -85,6 +86,9 @@ public abstract class PipelineForm : RefresherForm, IAccessesPlatform
         
         if (this.Rpcs3ConnectionInput != null)
             this.Rpcs3ConnectionInput.DevHdd0Picker.FilePath = userInputs.Rpcs3DevHdd0Path;
+
+        if (this.LegacyRpcs3ConnectionInput != null)
+            this.LegacyRpcs3ConnectionInput.DevHdd0Picker.FilePath = userInputs.Rpcs3DevHdd0Path;
         
         // Not setting dropdown to title ID here because it'll always be disabled, and its contents
         // will always be reset on connection, so do it later.
@@ -192,6 +196,9 @@ public abstract class PipelineForm : RefresherForm, IAccessesPlatform
             if (this.Rpcs3ConnectionInput != null)
                 this.Rpcs3ConnectionInput.DevHdd0Picker.Enabled = enableConnectionInput;
 
+            if (this.LegacyRpcs3ConnectionInput != null)
+                this.LegacyRpcs3ConnectionInput.DevHdd0Picker.Enabled = enableConnectionInput;
+
             if (this.Ps3ConnectionInput != null)
                 this.Ps3ConnectionInput.Input.Enabled = enableConnectionInput;
         }
@@ -235,7 +242,10 @@ public abstract class PipelineForm : RefresherForm, IAccessesPlatform
         inputs.EnableJoinKey = this.EnableJoinKeyInput?.Input.Checked == true;
         inputs.EnteredJoinKey = this.JoinKeyInput?.Input.Text ?? inputs.EnteredJoinKey;
         inputs.TitleID = this.GamesDropDown?.Dropdown.SelectedKey ?? inputs.TitleID;
-        inputs.Rpcs3DevHdd0Path = this.Rpcs3ConnectionInput?.DevHdd0Picker.FilePath ?? inputs.Rpcs3DevHdd0Path;
+        if (this.Rpcs3ConnectionInput != null)
+            inputs.Rpcs3DevHdd0Path = this.Rpcs3ConnectionInput?.DevHdd0Picker.FilePath ?? inputs.Rpcs3DevHdd0Path;
+        if (this.LegacyRpcs3ConnectionInput != null)
+            inputs.Rpcs3DevHdd0Path = this.LegacyRpcs3ConnectionInput?.DevHdd0Picker.FilePath ?? inputs.Rpcs3DevHdd0Path;
         inputs.ConsoleIP = this.Ps3ConnectionInput?.Input.Text ?? inputs.ConsoleIP;
 
         this.AddFormInputsToController();

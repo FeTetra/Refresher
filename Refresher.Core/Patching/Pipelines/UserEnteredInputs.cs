@@ -59,8 +59,8 @@ public class UserEnteredInputs
             TitleID = ini.GetValueOrDefault("title-id"),
             EnteredServerUrl = ini.GetValueOrDefault("url"),
             Rpcs3DevHdd0Path = ini.GetValueOrDefault("hdd0-path"),
-            EnableJoinKey = ini.GetValueOrDefault("enable-join-key") == "True",
-            EnteredJoinKey = ini.GetValueOrDefault("join-key"),
+            EnableJoinKey = ini.GetValueOrDefault("enable-lobby-password") == "True",
+            EnteredJoinKey = ini.GetValueOrDefault("lobby-password"),
             InputElfPath = ini.GetValueOrDefault("elf-input"),
             OutputElfPath = ini.GetValueOrDefault("elf-output"),
         };
@@ -72,8 +72,8 @@ public class UserEnteredInputs
             $"title-id={this.TitleID}\n" +
             $"url={this.EnteredServerUrl}\n" +
             $"hdd0-path={this.Rpcs3DevHdd0Path}\n" +
-            $"enable-join-key={this.EnableJoinKey}\n" +
-            $"join-key={this.EnteredJoinKey}\n" +
+            $"enable-lobby-password={this.EnableJoinKey}\n" +
+            $"lobby-password={this.EnteredJoinKey}\n" +
             $"elf-input={this.InputElfPath}\n" +
             $"elf-output={this.OutputElfPath}";
     }

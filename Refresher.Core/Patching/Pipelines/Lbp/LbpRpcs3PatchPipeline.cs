@@ -12,7 +12,8 @@ public class LbpRpcs3PatchPipeline : Pipeline
         // Generate and install RPCS3 patch
         typeof(InstallRPCS3PatchConfigStep),
 
-        // TODO: Revert all game eboots step
+        // Revert EBOOTs using legacy patches to fix PPU hash differences
+        typeof(RevertAllEbootsFromBackupsStep),
 
         // Last things post-patch
         typeof(ShowPatchSuccessfulMessage),

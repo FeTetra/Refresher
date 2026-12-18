@@ -1,6 +1,7 @@
 using Refresher.Core.Patching.Pipelines;
 using PatchGenerator;
 using System.Reflection;
+using Refresher.Core.Accessors;
 
 namespace Refresher.Core.Patching.Steps.RPCS3;
 
@@ -24,14 +25,14 @@ public class InstallRPCS3PatchConfigStep : Step
 
         if (this.Pipeline.AutoDiscover != null)
         {
-            server.Name = $"{this.Pipeline.AutoDiscover.ServerBrand} Custom Server";
+            server.Name = this.Pipeline.AutoDiscover.ServerBrand;
             server.Description = this.Pipeline.AutoDiscover.ServerDescription;
             server.CustomDigest = this.Pipeline.AutoDiscover?.UsesCustomDigestKey ?? false
                 ? "CustomServerDigest" : null;
         } 
         else
         {
-            server.Name = $"{this.UserInputs.EnteredServerUrl} Custom Server"; // shrug
+            server.Name = $"LBP Custom Server: {this.UserInputs.EnteredServerUrl}"; // shrug
             server.Description = "No description provided";
             server.CustomDigest = null;
         }
@@ -77,8 +78,10 @@ public class InstallRPCS3PatchConfigStep : Step
 
     private void InstallPatch(PatchFile patchFile)
     {
-        Stream outputFile = this.Pipeline.Accessor!
-            .OpenWrite("../patches/patchwork_patch.yml"); // :nails:
-        patchFile.WriteTo(outputFile);
+        PatchAccessor.Try(this, () => {
+            using Stream outputFile = this.Pipeline.Accessor!
+                .OpenWrite("../patches/patchwork_patch.yml"); // :nails:
+            patchFile.WriteTo(outputFile);
+        });
     }
 }

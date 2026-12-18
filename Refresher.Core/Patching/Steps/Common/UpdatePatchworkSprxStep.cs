@@ -4,19 +4,24 @@ using System.Security.Cryptography;
 
 namespace Refresher.Core.Patching.Steps.Common;
 
-public class UpdatePatchworkModuleStep : Step
+// TODO: This step is unused temporarily, needs configuration, platform switching, and data storage
+public class UpdatePatchworkSprxStep : Step
 {
-    public UpdatePatchworkModuleStep(Pipeline pipeline) : base(pipeline)
+    public UpdatePatchworkSprxStep(Pipeline pipeline) : base(pipeline)
     {}
-    
+
     public override string Name { get; } = "Downloading latest Patchwork SPRX module";
     public override float Progress { get; protected set; }
 
-    private readonly int PatchworkMajor = 0;
-    private readonly int PatchworkMinor = 0;
+    // TODO: Get these from the server, 
+    // store version of shipped PRX somewhere else possibly?
+    private readonly int PatchworkMajor = 2;
+    private readonly int PatchworkMinor = 0; 
 
+    // TODO: Get from some configuration
     private readonly string UpdateServerUrl = "http://127.0.0.1:8000";
     
+    // TODO: This currently only requests /ps3-update, rpcs3 side is not implemented on server
     public override Task ExecuteAsync(CancellationToken cancellationToken = default)
     {
         HttpClient httpClient = new();

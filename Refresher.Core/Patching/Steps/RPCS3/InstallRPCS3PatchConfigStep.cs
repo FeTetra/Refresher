@@ -72,7 +72,7 @@ public class InstallRPCS3PatchConfigStep : Step
             this._gameDefs.Add(PatchworkGameConfig.From(gameConfigStream.ReadToEnd()));
         }
 
-        Stream prxStream = assembly.GetManifestResourceStream($"{rpcs3ResourcePath}.patchwork.prx")!;
+        using Stream prxStream = assembly.GetManifestResourceStream($"{rpcs3ResourcePath}.patchwork.prx")!;
         return PatchFile.From(prxStream, this._gameDefs, this._server);
     }
 

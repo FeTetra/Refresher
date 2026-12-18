@@ -15,6 +15,7 @@ public class LegacyRpcs3PrxPatchPipeline : Pipeline
         typeof(DownloadGameEbootStep),
         typeof(ReadEbootContentIdStep),
         typeof(DownloadGameLicenseStep),
+        //typeof(UpdatePatchworkSprxStep), // TODO: Finish update server features
         
         // Decryption and patch stage
         typeof(PrepareSceToolStep),

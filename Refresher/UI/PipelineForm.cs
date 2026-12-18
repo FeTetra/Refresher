@@ -433,6 +433,17 @@ public abstract class PipelineForm : RefresherForm, IAccessesPlatform
             RefresherState.Logger.LogDebug(LogType.PatchForm, $"Resetting patch pipeline before execution because state is {mainPipeline.State}");
             mainPipeline.Reset();
         }
+
+        if (this.EnableJoinKeyInput?.Input.Checked == true)
+        {
+            DialogResult result = MessageBox.Show("You have enabled the use of a join key, you will not be able to use the Dive-In feature on supported servers, would you like to continue?",
+            "Warning: Join Key Enabled", MessageBoxButtons.YesNo, MessageBoxType.Question);
+
+            if (result != DialogResult.Yes)
+            {
+                return;
+            }
+        }
         
         if (!this.UsedAutoDiscover && this.AutoDiscoverButton != null)
         {

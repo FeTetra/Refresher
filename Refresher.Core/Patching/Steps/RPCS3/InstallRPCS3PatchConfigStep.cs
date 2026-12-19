@@ -2,6 +2,8 @@ using Refresher.Core.Patching.Pipelines;
 using PatchGenerator;
 using System.Reflection;
 using Refresher.Core.Accessors;
+using FluentFTP;
+using SPRXPatcher.Elf;
 
 namespace Refresher.Core.Patching.Steps.RPCS3;
 
@@ -13,11 +15,12 @@ public class InstallRPCS3PatchConfigStep : Step
     public override string Name { get; } = "Generating Patchwork RPCS3 patch configuration";
     public override float Progress { get; protected set; }
 
-    private List<PatchworkServer> _server = [];
-    private List<PatchworkGameConfig> _gameDefs = [];
-
     public override Task ExecuteAsync(CancellationToken cancellationToken)
     {
+        List<PatchworkServer> servers = [];
+        List<PatchworkGameConfig> games = [];
+        PatchworkJoinKeyConfig joinKey;
+
         if (string.IsNullOrEmpty(this.UserInputs.EnteredServerUrl))
             return this.Fail("You didn't specify the server URL to patch to! \n\nPatch was cancelled.");
 
@@ -40,26 +43,35 @@ public class InstallRPCS3PatchConfigStep : Step
         server.Owner = "Hugespaceship Team"; // TODO: Maybe we should have a server owner field in AutoDiscover
         server.PrimaryUrl = this.UserInputs.EnteredServerUrl;
 
-        // In the future maybe we can find a way to add more servers, but for now this will just have to be awkward
-        _server.Add(server);
+        joinKey.EnableJoinKey = this.UserInputs.EnableJoinKey;
+        joinKey.JoinKey = this.UserInputs.EnteredJoinKey;
+
+        // In the future maybe we can find a way to add more servers, but since
+        // the generator expects this it will just have to be awkward for now
+        servers.Add(server);
 
         this.Progress = 0.33f;
 
-        PatchFile? patchFile = this.GeneratePatches();
+        PatchFile? patchFile = GeneratePatches(games, servers, joinKey);
         if (patchFile == null)
             return this.Fail($"A resource for {this.Pipeline.Accessor?.GetType().Name} is missing from this build! " +
                 $"Please tell a developer on Discord/GitHub! \n\nPatch was cancelled.");
 
         this.Progress = 0.66f;
 
-        this.InstallPatch(patchFile.Value); // PatchFile is a struct
+        this.InstallPatch(patchFile.Value);
 
         this.Progress = 1.0f;
 
         return Task.CompletedTask;
     }
 
-    private PatchFile? GeneratePatches()
+    private static PatchFile? GeneratePatches
+    (
+        List<PatchworkGameConfig> games, 
+        List<PatchworkServer> servers, 
+        PatchworkJoinKeyConfig? joinKey
+    )
     {
         Assembly assembly = Assembly.GetExecutingAssembly();
         string rpcs3ResourcePath = "Refresher.Core.Resources.rpcs3";
@@ -75,21 +87,26 @@ public class InstallRPCS3PatchConfigStep : Step
             if (gameConfigStream == null)
                 return null;
 
-            this._gameDefs.Add(PatchworkGameConfig.From(gameConfigStream.ReadToEnd()));
+            games.Add(PatchworkGameConfig.From(gameConfigStream.ReadToEnd()));
         }
 
         using Stream prxStream = assembly.GetManifestResourceStream($"{rpcs3ResourcePath}.patchwork.prx")!;
         if (prxStream == null)
             return null;
 
-        return PatchFile.From(prxStream, this._gameDefs, this._server);
+        return PatchFile.From(prxStream, games, servers, joinKey);
     }
 
     private void InstallPatch(PatchFile patchFile)
     {
         PatchAccessor.Try(this, () => {
-            using Stream outputFile = this.Pipeline.Accessor!
-                .OpenWrite("../patches/patchwork_patch.yml"); // :nails:
+            string patchPath = "../patches/patchwork_patch.yml";
+
+            if (this.Pipeline.Accessor!.FileExists(patchPath))
+                this.Pipeline.Accessor!.RemoveFile(patchPath);
+
+            using Stream outputFile = 
+                this.Pipeline.Accessor!.OpenWrite(patchPath); // :nails:
             patchFile.WriteTo(outputFile);
         });
     }

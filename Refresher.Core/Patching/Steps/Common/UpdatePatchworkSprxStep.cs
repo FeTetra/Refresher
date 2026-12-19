@@ -27,9 +27,9 @@ public class UpdatePatchworkSprxStep : Step
         HttpClient httpClient = new();
         HttpRequestMessage request = new() {
             Method = HttpMethod.Get,
-            RequestUri = new($"{UpdateServerUrl}/ps3-update"),
+            RequestUri = new($"{this.UpdateServerUrl}/ps3-update"),
         };
-        request.Headers.Add("X-Patchwork-Client-Version", $"{PatchworkMajor}.{PatchworkMinor}");
+        request.Headers.Add("X-Patchwork-Client-Version", $"{this.PatchworkMajor}.{this.PatchworkMinor}");
 
         HttpResponseMessage response = httpClient.Send(request, cancellationToken);
 

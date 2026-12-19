@@ -8,7 +8,7 @@ public class RevertAllEbootsFromBackupsStep : Step
     public RevertAllEbootsFromBackupsStep(Pipeline pipeline) : base(pipeline)
     {}
     
-    public override string Name { get; } = "Reverting EBOOT from backup";
+    public override string Name { get; } = "Reverting all EBOOTs from backups";
     public override float Progress { get; protected set; }
     public override Task ExecuteAsync(CancellationToken cancellationToken = default)
     {
@@ -31,10 +31,7 @@ public class RevertAllEbootsFromBackupsStep : Step
                     continue;
 
                 if (this.Pipeline.Accessor!.FileExists(eboot))
-                {
-                    this.Progress = 0.50f;
                     this.Pipeline.Accessor.RemoveFile(eboot);
-                }
 
                 this.Pipeline.Accessor.CopyFile(backup, eboot);
             }

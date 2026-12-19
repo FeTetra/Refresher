@@ -13,7 +13,7 @@ public class InstallRPCS3PatchConfigStep : Step
     public override string Name { get; } = "Generating Patchwork RPCS3 patch configuration";
     public override float Progress { get; protected set; }
 
-    private List<PatchworkServer> _server = new();
+    private List<PatchworkServer> _server = [];
     private List<PatchworkGameConfig> _gameDefs = [];
 
     public override Task ExecuteAsync(CancellationToken cancellationToken)
@@ -45,18 +45,21 @@ public class InstallRPCS3PatchConfigStep : Step
 
         this.Progress = 0.33f;
 
-        PatchFile patchFile = GeneratePatches();
+        PatchFile? patchFile = this.GeneratePatches();
+        if (patchFile == null)
+            return this.Fail($"A resource for {this.Pipeline.Accessor?.GetType().Name} is missing from this build! " +
+                $"Please tell a developer on Discord/GitHub! \n\nPatch was cancelled.");
 
         this.Progress = 0.66f;
 
-        InstallPatch(patchFile);
+        this.InstallPatch(patchFile.Value); // PatchFile is a struct
 
         this.Progress = 1.0f;
 
         return Task.CompletedTask;
     }
 
-    private PatchFile GeneratePatches()
+    private PatchFile? GeneratePatches()
     {
         Assembly assembly = Assembly.GetExecutingAssembly();
         string rpcs3ResourcePath = "Refresher.Core.Resources.rpcs3";
@@ -67,12 +70,18 @@ public class InstallRPCS3PatchConfigStep : Step
 
         foreach (string resource in lbpdefsResources)
         {
-            StreamReader gameConfigStream = new StreamReader(
+            StreamReader gameConfigStream = new(
                 assembly.GetManifestResourceStream(resource)!);
+            if (gameConfigStream == null)
+                return null;
+
             this._gameDefs.Add(PatchworkGameConfig.From(gameConfigStream.ReadToEnd()));
         }
 
         using Stream prxStream = assembly.GetManifestResourceStream($"{rpcs3ResourcePath}.patchwork.prx")!;
+        if (prxStream == null)
+            return null;
+
         return PatchFile.From(prxStream, this._gameDefs, this._server);
     }
 

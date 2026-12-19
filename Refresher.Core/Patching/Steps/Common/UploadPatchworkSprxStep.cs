@@ -70,7 +70,6 @@ public class UploadPatchworkSprxStep : Step
                     this.Fail($"The sprx file for {this.Pipeline.Accessor.GetType().Name} is missing from this build! " +
                         $"Please tell a developer on Discord/GitHub! \n\nPatch was cancelled.");
                     return;
-                    
                 }
 
                 readStream.CopyTo(writeStream);

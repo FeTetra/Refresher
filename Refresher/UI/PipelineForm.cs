@@ -287,8 +287,11 @@ public abstract class PipelineForm : RefresherForm, IAccessesPlatform
                 bool success = await this.Controller.ExecutePipeline(connectPipeline);
                 if (!success) return;
 
-                this.IsConnectedToTarget = true;
-                this.UpdateFormState();
+                await Application.Instance.InvokeAsync(() =>
+                {
+                    this.IsConnectedToTarget = true;
+                    this.UpdateFormState();
+                });
 
                 if (this.GamesDropDown != null)
                 {
@@ -476,7 +479,10 @@ public abstract class PipelineForm : RefresherForm, IAccessesPlatform
             try
             {
                 await this.Controller.ExecutePipeline(mainPipeline);
-                this.UpdateFormState();
+                await Application.Instance.InvokeAsync(() =>
+                {
+                    this.UpdateFormState();
+                });
             }
             catch (Exception ex)
             {
@@ -514,7 +520,10 @@ public abstract class PipelineForm : RefresherForm, IAccessesPlatform
             try
             {
                 await this.Controller.ExecutePipeline(revertPipeline);
-                this.UpdateFormState();
+                await Application.Instance.InvokeAsync(() =>
+                {
+                    this.UpdateFormState();
+                });
             }
             catch (Exception ex)
             {
@@ -561,9 +570,12 @@ public abstract class PipelineForm : RefresherForm, IAccessesPlatform
 
                 if (success)
                 {
-                    this.UsedAutoDiscover = success;
-                    this.ServerUrlInput.Input.Text = autoDiscoverPipeline.Context.GetServerUrl();
-                    this.UpdateFormState();
+                    await Application.Instance.InvokeAsync(() =>
+                    {
+                        this.UsedAutoDiscover = success;
+                        this.ServerUrlInput.Input.Text = autoDiscoverPipeline.Context.GetServerUrl();
+                        this.UpdateFormState();
+                    });
                 }
                 
             }

@@ -3,15 +3,25 @@ offsets:
   http_url: 0x00767CF8
   https_url: 0x00767C40
   digest_key: 0x0079FBC0
+  join_key: 0x0074C418
 user_agent: PatchworkLBP1 2.0
 name: LittleBigPlanet
 versions:
   - "01.30"
 title_ids:
-  - BCES00141
   - NPUA80472
-  - BCES00611
   - BCUS98148
+  - BCUS98199
+  - BCUS98208
+  - BCES00141
+  - NPEA00241
+  - BCES00611
+  - BCAS20058
+  - BCAS20078
+  - BCKS10059
+  - NPHA80092
+  - NPJA00052
+  - BCJS30018
 ppu_hash: PPU-545c1abbf1c562d60fca7435401f020beab76b53
 patches:
   - symbol: LBP1ForceJoinPatch

@@ -5,6 +5,7 @@ offsets:
   digest_key: 0x00D71BA0
   live_url: 0x00D842EC
   presence_url: 0x00D8429C
+  join_key: 0x00D8305C
 user_agent: PatchworkLBP3 2.0
 name: LittleBigPlanet 3
 versions:
@@ -12,6 +13,7 @@ versions:
 title_ids:
   - BCJS02068
   - BCJS30095
+  - NPJA00123
 ppu_hash: PPU-1e12d443bb7b71d73d0e432c13ad6d9ea069f5f7
 patches:
   - symbol: LBP3JPForceJoinPatch

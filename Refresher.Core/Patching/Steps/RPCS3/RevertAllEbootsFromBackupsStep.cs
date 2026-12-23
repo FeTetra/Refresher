@@ -20,10 +20,10 @@ public class RevertAllEbootsFromBackupsStep : Step
 
             this.Progress = 0.5f;
 
-            // This could technically revert non-lbp patches which isn't good i think
+            // This would revert non-lbp patches done by Refresher which isn't good but who is doing that
             foreach (string game in games)
             {
-                string usrDir = $"game/{game}/USRDIR";
+                string usrDir = Path.Combine(game, "USRDIR");
                 string eboot = Path.Combine(usrDir, "EBOOT.BIN");
                 string backup = Path.Combine(usrDir, "EBOOT.BIN.ORIG");
 

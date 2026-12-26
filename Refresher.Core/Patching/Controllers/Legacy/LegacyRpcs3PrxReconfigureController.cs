@@ -6,7 +6,7 @@ namespace Refresher.Core.Patching.Controllers.Legacy;
 
 public class LegacyRpcs3PrxReconfigureController() : PipelineController()
 {
-    public override string Name => "Reconfigure existing patches for LBP1/2/3 on RPCS3 with PRX";
+    public override string Name => "Reconfigure patches for LBP1/2/3 on RPCS3 with PRX (Legacy, Advanced)";
     public override string ShorthandUrlId => "rpcs3";
     public override string[] GameNameWhitelist => GameNames.LBPWhitelist;
 

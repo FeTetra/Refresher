@@ -12,28 +12,28 @@ public class RevertAllEbootsFromBackupsStep : Step
     public override float Progress { get; protected set; }
     public override Task ExecuteAsync(CancellationToken cancellationToken = default)
     {
+        if (this.Pipeline.GameList == null)
+            return this.Fail("Game list was not downloaded.");
+
         PatchAccessor.Try(this, () =>
         {
-            List<string> games = this.Pipeline.Accessor!.GetDirectoriesInDirectory("game")
-                .Where(p => Path.GetFileName(p).Length == "NPUA80662".Length)
-                .ToList();
-
-            this.Progress = 0.5f;
-
-            // This would revert non-lbp patches done by Refresher which isn't good but who is doing that
-            foreach (string game in games)
+            foreach (GameInformation game in this.Pipeline.GameList)
             {
-                string usrDir = Path.Combine(game, "USRDIR");
+                string gamePath = $"game/{game.TitleId}";
+                string usrDir = Path.Combine(gamePath, "USRDIR");
                 string eboot = Path.Combine(usrDir, "EBOOT.BIN");
                 string backup = Path.Combine(usrDir, "EBOOT.BIN.ORIG");
 
                 if (!this.Pipeline.Accessor!.FileExists(backup))
                     continue;
+                
+                RefresherState.Logger.LogInfo(LogType.InfoRetrieval, $"Reverting legacy patch for '{game.Name}'...");
 
                 if (this.Pipeline.Accessor!.FileExists(eboot))
                     this.Pipeline.Accessor.RemoveFile(eboot);
 
                 this.Pipeline.Accessor.CopyFile(backup, eboot);
+                //this.Pipeline.Accessor.RemoveFile(backup); // Just so we don't redo this delete/copy every time we repatch
             }
         });
 

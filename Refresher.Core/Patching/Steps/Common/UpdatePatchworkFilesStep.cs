@@ -36,8 +36,7 @@ public class UpdatePatchworkFilesStep : Step
 
         if (response.StatusCode == HttpStatusCode.BadRequest)
         {
-            this.Fail("Update server indicated failiure");
-            return Task.CompletedTask;
+            return this.Fail("Update server indicated failure");
         }
 
         if (response.StatusCode == HttpStatusCode.NoContent)
@@ -56,17 +55,13 @@ public class UpdatePatchworkFilesStep : Step
 
             string fileHash = Convert.ToHexString(SHA256.HashData(outputFile));
             if (!response.Headers.TryGetValues("X-Patchwork-Sprx-Hash", out IEnumerable<string>? responseHash))
-            {
-                this.Fail("Could not read response hash");
-                return Task.CompletedTask;
-            }
+                return this.Fail("Could not read response hash");
 
             if (!string.Equals(fileHash, responseHash.First(), StringComparison.OrdinalIgnoreCase))
             {
                 Console.WriteLine(fileHash);
                 Console.WriteLine(responseHash.First());
-                this.Fail("The hash of the downloaded file did not match");
-                return Task.CompletedTask;
+                return this.Fail("The hash of the downloaded file did not match");
             }
             
         }

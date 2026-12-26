@@ -13,7 +13,7 @@ public class InstallRPCS3PatchFilesStep : Step
     public override string Name { get; } = "Generating Patchwork RPCS3 patch configuration";
     public override float Progress { get; protected set; }
 
-    public override Task ExecuteAsync(CancellationToken cancellationToken)
+    public override Task ExecuteAsync(CancellationToken cancellationToken = default)
     {
         List<PatchworkServer> servers = [];
         List<PatchworkGameConfig> games = [];
@@ -28,7 +28,7 @@ public class InstallRPCS3PatchFilesStep : Step
         {
             server.Name = this.Pipeline.AutoDiscover.ServerBrand;
             server.Description = this.Pipeline.AutoDiscover.ServerDescription;
-            server.CustomDigest = this.Pipeline.AutoDiscover?.UsesCustomDigestKey ?? false
+            server.CustomDigest = this.Pipeline.AutoDiscover.UsesCustomDigestKey ?? false
                 ? "CustomServerDigest" : null;
         } 
         else
@@ -38,7 +38,7 @@ public class InstallRPCS3PatchFilesStep : Step
             server.CustomDigest = null;
         }
 
-        server.Owner = "Hugespaceship Team"; // TODO: Maybe we should have a server owner field in AutoDiscover
+        server.Owner = "HugeSpaceship Team - https://git.valtek.uk/HugeSpaceship";
         server.PrimaryUrl = this.UserInputs.EnteredServerUrl;
 
         joinKey.EnableJoinKey = this.UserInputs.EnableJoinKey;
@@ -52,7 +52,7 @@ public class InstallRPCS3PatchFilesStep : Step
 
         PatchFile? patchFile = GeneratePatches(games, servers, joinKey);
         if (patchFile == null)
-            return this.Fail($"A resource for {this.Pipeline.Accessor?.GetType().Name} is missing from this build! " +
+            return this.Fail($"A resource for the \"{this.Pipeline.Name}\" pipeline is missing from this build! " +
                 $"Please tell a developer on Discord/GitHub! \n\nPatch was cancelled.");
         this.InstallPatch(patchFile.Value);
 

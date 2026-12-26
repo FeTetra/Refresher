@@ -7,8 +7,6 @@ namespace Refresher.UI.PatchForms;
 
 public class LegacyRPCS3PrxReconfigureForm : PipelineForm
 {
-    // TODO replace with PipelineController once we move the hardcoded steps from the base Pipeline class (e.g. AutoDiscover, eboot revert),
-    // and once we make PipelineController (and superclasses of it) manage all the pipelines we need per form
     protected override Type ControllerType => typeof(LegacyRpcs3PrxReconfigureController);
 
     public LegacyRPCS3PrxReconfigureForm() : this(null)

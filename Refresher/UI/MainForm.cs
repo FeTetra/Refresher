@@ -44,7 +44,7 @@ public class MainForm : RefresherForm
             new Label(), // line break
 
             new Label { Text = "LittleBigPlanet:" },
-            new Button((_, _) => this.ShowChild<LbpPS3PatchForm>()) { Text = "Patch Unpatched LBP1/2/3 on PS3" },
+            new Button((_, _) => this.ShowChild<LbpPS3PatchForm>()) { Text = "Patch LBP1/2/3 on PS3" },
             new Button((_, _) => this.ShowChild<LbpPS3ReconfigureForm>()) { Text = "Reconfigure Patched LBPs on PS3" },
             new Button((_, _) => this.ShowChild<LbpRPCS3PatchForm>()) { Text = "Install Patches for LBP1/2/3 on RPCS3" },
 
@@ -60,7 +60,7 @@ public class MainForm : RefresherForm
             legacyOptions = new StackLayout
             ([
                 new Label { Text = "Legacy options (for advanced users):" },
-                new Button((_, _) => this.ShowChild<LegacyRPCS3PrxPatchForm>()) { Text = "Patch Unpatched LBP1/2/3 on RPCS3 with PRX" },
+                new Button((_, _) => this.ShowChild<LegacyRPCS3PrxPatchForm>()) { Text = "Patch LBP1/2/3 on RPCS3 with PRX" },
                 new Button((_, _) => this.ShowChild<LegacyRPCS3PrxReconfigureForm>()) { Text = "Reconfigure Patched LBPs on RPCS3 with PRX" },
                 new Button((_, _) => this.ShowChild<LegacyPS3PatchForm>()) { Text = "Patch non-LBP PS3 game" },
                 new Button((_, _) => this.ShowChild<LegacyRPCS3PatchForm>()) { Text = "Patch non-LBP RPCS3 game" },

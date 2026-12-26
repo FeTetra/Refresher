@@ -2,6 +2,7 @@ using Refresher.Core.Patching.Steps.Common;
 using Refresher.Core.Patching.Steps.RPCS3;
 
 namespace Refresher.Core.Patching.Pipelines.Legacy;
+
 public class LegacyRpcs3PrxPatchPipeline : Pipeline
 {
     public override string Name => "Patch LBP1/2/3 on RPCS3";

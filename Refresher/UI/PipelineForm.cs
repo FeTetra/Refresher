@@ -203,15 +203,20 @@ public abstract class PipelineForm : RefresherForm, IAccessesPlatform
                 this.Ps3ConnectionInput.Input.Enabled = enableConnectionInput;
         }
             
-        if(this.RevertPatchButton != null && this.Controller.RevertPatchPipeline != null)
+        if (this.RevertPatchButton != null && this.Controller.RevertPatchPipeline != null)
         {
-            this.RevertPatchButton.Enabled = !isAnyPipelineRunning || this.Controller.RevertPatchPipeline.IsRunning;
-            this.RevertPatchButton.Text = this.Controller.RevertPatchPipeline.GetStateText();
+            this.RevertPatchButton.Enabled =
+                (!isAnyPipelineRunning || this.Controller.RevertPatchPipeline.IsRunning) &&
+                this.IsConnectedToTarget == true;
         }
         
         if(this.PatchButton != null)
         {
-            this.PatchButton.Enabled = !isAnyPipelineRunning || this.Controller.MainPipeline.IsRunning;
+            // If ConnectButton is null, we probably aren't requiring a platform connection (non-legacy rpcs3)
+            this.PatchButton.Enabled =
+                (!isAnyPipelineRunning || this.Controller.MainPipeline.IsRunning) &&
+                (this.IsConnectedToTarget == true || this.ConnectButton == null);
+
             this.PatchButton.Text = this.Controller.MainPipeline.GetStateText();
         }
 
@@ -458,7 +463,7 @@ public abstract class PipelineForm : RefresherForm, IAccessesPlatform
             {
                 case DialogResult.Yes:
                     this.OnAutoDiscoverClick(this, EventArgs.Empty);
-                    return; // TODO should we immediately proceed with patching after AutoDiscover succeeds here?
+                    break;
                 case DialogResult.No:
                     // TODO allow user to set this dialog to not show again
                     MessageBox.Show("Okay, AutoDiscover won't be used. If you have issues with this patch, try using it next time.\n" +

@@ -73,10 +73,14 @@ public class Program
             
             // on windows, open a log window when shift is held on startup
             // this will NOT work in rider. it must be run independently or the console will be useless
-            if (OperatingSystem.IsWindows() && (Keyboard.Modifiers & Keys.Shift) != 0)
-                WindowsConsoleHelper.AllocateConsole();
-            
-            UrlAssociationHandler.RegisterAssociationIfNotPresent();
+            if (OperatingSystem.IsWindows())
+            {
+                if ((Keyboard.Modifiers & Keys.Shift) != 0)
+                    WindowsConsoleHelper.AllocateConsole();
+
+                // This is also only available on windows
+                UrlAssociationHandler.RegisterAssociationIfNotPresent();
+            }
 
             if (UrlAssociationHandler.IsArgsTryingToRegisterAssociations(args))
             {

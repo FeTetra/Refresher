@@ -33,7 +33,7 @@ public class RevertAllEbootsFromBackupsStep : Step
                     this.Pipeline.Accessor.RemoveFile(eboot);
 
                 this.Pipeline.Accessor.CopyFile(backup, eboot);
-                //this.Pipeline.Accessor.RemoveFile(backup); // Just so we don't redo this delete/copy every time we repatch
+                this.Pipeline.Accessor.RemoveFile(backup); // Just so we don't redo this delete/copy every time we repatch
             }
         });
 

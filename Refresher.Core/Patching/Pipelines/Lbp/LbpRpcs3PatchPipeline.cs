@@ -9,6 +9,9 @@ public class LbpRpcs3PatchPipeline : Pipeline
 
     protected override List<Type> StepTypes =>
     [
+        // Get required files
+        //typeof(UpdatePatchworkFilesStep), // TODO: Finish update server features
+
         // Generate and install RPCS3 patch
         typeof(InstallRPCS3PatchFilesStep),
 

@@ -5,16 +5,17 @@ using System.Security.Cryptography;
 namespace Refresher.Core.Patching.Steps.Common;
 
 // TODO: This step is unused temporarily, needs configuration, platform switching, and data storage
-public class UpdatePatchworkSprxStep : Step
+public class UpdatePatchworkFilesStep : Step
 {
-    public UpdatePatchworkSprxStep(Pipeline pipeline) : base(pipeline)
+    public UpdatePatchworkFilesStep(Pipeline pipeline) : base(pipeline)
     {}
 
     public override string Name { get; } = "Downloading latest Patchwork SPRX module";
     public override float Progress { get; protected set; }
 
+    // TODO: Use PatchworkStorage to store/read all needed data recieved from server
+
     // TODO: Get these from the server, 
-    // store version of shipped PRX somewhere else possibly?
     private readonly int PatchworkMajor = 2;
     private readonly int PatchworkMinor = 0; 
 

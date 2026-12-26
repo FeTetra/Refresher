@@ -55,7 +55,7 @@ public class UploadPatchworkConfigurationStep : Step
 
         this.Progress = 0.5f;
 
-        UploadPatchworkConfig();
+        this.UploadPatchworkConfig();
         
         this.Progress = 1.0f;
 

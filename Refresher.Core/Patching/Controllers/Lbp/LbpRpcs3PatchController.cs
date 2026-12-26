@@ -1,6 +1,5 @@
 using Refresher.Core.Patching.Pipelines.Common;
 using Refresher.Core.Patching.Pipelines.Lbp;
-using Refresher.Core.Verification;
 
 namespace Refresher.Core.Patching.Controllers.Lbp;
 

@@ -45,7 +45,9 @@ public abstract class PipelineForm : RefresherForm, IAccessesPlatform
     public new IPlatformInterface Platform { get; set; }
     
     protected bool UsedAutoDiscover { get; set; } = false;
+    protected bool AutoDiscoverCompleted { get; set; } = false;
     protected bool IsConnectedToTarget { get; set; } = false;
+
 
     public PipelineForm() : this(null)
     {
@@ -469,6 +471,7 @@ public abstract class PipelineForm : RefresherForm, IAccessesPlatform
                     MessageBox.Show("Okay, AutoDiscover won't be used. If you have issues with this patch, try using it next time.\n" +
                                     "You can also try clicking 'Revert EBOOT' before patching to undo any server-specific patches that may cause issues.\n\n" +
                                     "Click OK to proceed with patching.", "AutoDiscover", MessageBoxType.Warning);
+                    this.AutoDiscoverCompleted = true; // Just set it here so i dont have to rescope result
                     break;
                 case DialogResult.Cancel:
                     return;
@@ -481,6 +484,11 @@ public abstract class PipelineForm : RefresherForm, IAccessesPlatform
 
         Task.Run(async () =>
         {
+            // This hopefully shouldn't hang, but this is the simplest way to wait 
+            // until autodiscover finishes without ensuring it succeeds
+            while (!this.AutoDiscoverCompleted)
+                Thread.Sleep(20);
+
             try
             {
                 await this.Controller.ExecutePipeline(mainPipeline);
@@ -588,6 +596,8 @@ public abstract class PipelineForm : RefresherForm, IAccessesPlatform
             {
                 RefresherState.Logger.LogError(LogType.Pipeline, $"Unhandled error happened while executing AutoDiscover: {ex.Message}"); // just the message is enough for now
             }
+
+            this.AutoDiscoverCompleted = true;
         });
     }
     

@@ -10,7 +10,7 @@ public class LbpRpcs3PatchPipeline : Pipeline
     protected override List<Type> StepTypes =>
     [
         // Generate and install RPCS3 patch
-        typeof(InstallRPCS3PatchConfigStep),
+        typeof(InstallRPCS3PatchFilesStep),
 
         // Revert EBOOTs using legacy patches to fix PPU hash differences
         typeof(RevertAllEbootsFromBackupsStep),

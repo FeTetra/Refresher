@@ -2,14 +2,12 @@ using Refresher.Core.Patching.Pipelines;
 using PatchGenerator;
 using System.Reflection;
 using Refresher.Core.Accessors;
-using FluentFTP;
-using SPRXPatcher.Elf;
 
 namespace Refresher.Core.Patching.Steps.RPCS3;
 
-public class InstallRPCS3PatchConfigStep : Step 
+public class InstallRPCS3PatchFilesStep : Step 
 {
-    public InstallRPCS3PatchConfigStep(Pipeline pipeline) : base(pipeline)
+    public InstallRPCS3PatchFilesStep(Pipeline pipeline) : base(pipeline)
     {}
 
     public override string Name { get; } = "Generating Patchwork RPCS3 patch configuration";
@@ -35,7 +33,7 @@ public class InstallRPCS3PatchConfigStep : Step
         } 
         else
         {
-            server.Name = $"LBP Custom Server: {this.UserInputs.EnteredServerUrl}"; // shrug
+            server.Name = $"{this.UserInputs.EnteredServerUrl}"; // shrug
             server.Description = "No description provided";
             server.CustomDigest = null;
         }
@@ -56,10 +54,12 @@ public class InstallRPCS3PatchConfigStep : Step
         if (patchFile == null)
             return this.Fail($"A resource for {this.Pipeline.Accessor?.GetType().Name} is missing from this build! " +
                 $"Please tell a developer on Discord/GitHub! \n\nPatch was cancelled.");
+        this.InstallPatch(patchFile.Value);
 
         this.Progress = 0.66f;
 
-        this.InstallPatch(patchFile.Value);
+        PatchConfig patchConfig = this.GeneratePatchConfig(patchFile.Value);
+        this.InstallPatchConfig(patchConfig);
 
         this.Progress = 1.0f;
 
@@ -100,14 +100,49 @@ public class InstallRPCS3PatchConfigStep : Step
     private void InstallPatch(PatchFile patchFile)
     {
         PatchAccessor.Try(this, () => {
-            string patchPath = "../patches/patchwork_patch.yml";
+            string patchPath = "../patches/patchwork_patch.yml"; // :nails:
 
             if (this.Pipeline.Accessor!.FileExists(patchPath))
                 this.Pipeline.Accessor!.RemoveFile(patchPath);
 
-            using Stream outputFile = 
-                this.Pipeline.Accessor!.OpenWrite(patchPath); // :nails:
+            using Stream outputFile = this.Pipeline.Accessor!.OpenWrite(patchPath);
             patchFile.WriteTo(outputFile);
+        });
+    }
+
+    private PatchConfig GeneratePatchConfig(PatchFile patchFile)
+    {
+        PatchConfig patchConfig = new PatchConfig();
+
+        PatchAccessor.Try(this, () =>
+        {
+            string patchConfigPath = "../patch_config.yml"; // :nails:
+
+            if (this.Pipeline.Accessor!.FileExists(patchConfigPath))
+            {
+                using Stream inputConfigFile = this.Pipeline.Accessor!.OpenRead(patchConfigPath);
+                using StreamReader inputConfigFileReader = new(inputConfigFile);
+
+                patchConfig = PatchConfig.From(inputConfigFileReader.ReadToEnd());
+            }
+        });
+
+        patchConfig.AddAllPatchesFromPatchFile(patchFile, new PatchSettings { Enabled = true });
+
+        return patchConfig;
+    }
+
+    private void InstallPatchConfig(PatchConfig patchConfig)
+    {
+        PatchAccessor.Try(this, () =>
+        {
+            string patchConfigPath = "../patch_config.yml"; // :nails:
+
+            if (this.Pipeline.Accessor!.FileExists(patchConfigPath))
+                this.Pipeline.Accessor!.RemoveFile(patchConfigPath);
+
+            using Stream outputConfigFile = this.Pipeline.Accessor!.OpenWrite(patchConfigPath);
+            patchConfig.WriteTo(outputConfigFile);
         });
     }
 }
